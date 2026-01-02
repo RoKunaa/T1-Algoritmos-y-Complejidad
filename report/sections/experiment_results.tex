@@ -1,0 +1,129 @@
+
+
+\textbf{Generación automatizada}: Para obtener las siguientesgraficas y poder comprobar el ánalisis, se debe clonar el respositorio y correr el make file correspondiente a cada algoritmo. \\
+\noindent{\textit{Observación: existe el comando de 'make run' el cual compila y corre los algoritmo, sin embargo tambien existe 'make plot' el cual una vez existe la data de los resultados genera los graficos.} \\
+
+\subsubsection{Resultado de Multiplicación de Matrices}
+En esta sección se mostrarán los resultados de poner a prueba los distintos algoritmos, tanto los de multiplicación 
+de matrices como algoritmos de ordenamiento con los datasets explicados anteriormente, se realizará una pequeña reseña 
+de cada algoritmo y luego una comparación general. Las gráficas fueron generadas a partir de la ejecución de los 
+algoritmos que se encontrarán en el repositorio en la sección de implementaciones. Un pequeño punteo de como se gráficaron los resultados obtenidos:
+\begin{itemize}
+    \item Se agrupan los archivos por tamaño, dominio y Tipo (Matriz o Ordenamiento).
+    \item Se promedia el tiempo de ejecución de cada algoritmo según los resultados de los 3 distintos archivos.
+    \item Finalmente se grafica el tiempo de ejecución del algoritmo en función del tamaño de la matriz.
+    \item Resultado en gráficas distintas para agrupaciones de tamaño, dominio y tipos diferentes.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.5\textwidth}
+        \includegraphics[width=\textwidth]{../code/matrix_multiplication/data/plots/matrices_densa_D0.png}
+    \end{minipage}%
+    \begin{minipage}[t]{0.5\textwidth}
+        \includegraphics[width=\textwidth]{../code/matrix_multiplication/data/plots/matrices_densa_D10.png}
+     \end{minipage}%
+    \caption{Comparación de equipos para matrices densas.}
+    \label{fig:scatterplot_3}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.5\textwidth}
+        \includegraphics[width=\textwidth]{../code/matrix_multiplication/data/plots/matrices_diagonal_D0.png}
+    \end{minipage}%
+    \begin{minipage}[t]{0.5\textwidth}
+        \includegraphics[width=\textwidth]{../code/matrix_multiplication/data/plots/matrices_diagonal_D10.png}
+     \end{minipage}%
+    \caption{Comparación de equipos para matrices diagonales.}
+    \label{fig:scatterplot_4}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.5\textwidth}
+        \includegraphics[width=\textwidth]{../code/matrix_multiplication/data/plots/matrices_dispersa_D0.png}
+    \end{minipage}%
+    \begin{minipage}[t]{0.5\textwidth}
+        \includegraphics[width=\textwidth]{../code/matrix_multiplication/data/plots/matrices_dispersa_D10.png}
+     \end{minipage}%
+    \caption{Comparación de equipos para matrices densas.}
+    \label{fig:scatterplot_5}
+\end{figure}
+
+El analisis que se puede hace mediante los resultados gradicados son los siguientes:
+\begin{itemize}
+    \item el comportamiento de ambos algoritmos es muy similar en cada caso de prueba.
+    \item el algoritmo Naive muestra mejor rendimiento que Strassen en estos experimentos.
+    \item Aunque Strassen tiene una mejor complejidad asintótica, en la práctica no se observa una mejora significativa en los tiempos de ejecución para los tamaños de matrices probados. \cite{luo1995scalable} \[ \text{Strassen: } O(n^{\log_{2}(7)}) \text{ vs Naive: } O(n^{3}) \]
+    \item Las direferencias pueden deberse también al entorno experimental o una constante discreta. 
+\end{itemize}
+
+
+\subsubsection{Resultado de Algoritmos de Ordenamiento}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.5\textwidth}
+        \includegraphics[width=\textwidth]{../code/sorting/data/plots/aleatorio_D1.png}
+    \end{minipage}%
+    \begin{minipage}[t]{0.5\textwidth}
+        \includegraphics[width=\textwidth]{../code/sorting/data/plots/aleatorio_D7.png}
+     \end{minipage}%
+    \caption{Tiempos para arreglos ascendentes.}
+    \label{fig:scatterplot_6}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.5\textwidth}
+        \includegraphics[width=\textwidth]{../code/sorting/data/plots/ascendente_D1.png}
+    \end{minipage}%
+    \begin{minipage}[t]{0.5\textwidth}
+        \includegraphics[width=\textwidth]{../code/sorting/data/plots/ascendente_D7.png}
+     \end{minipage}%
+    \caption{Tiempos para arreglos descendentes.}
+    \label{fig:scatterplot_7}
+\end{figure}
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.5\textwidth}
+        \includegraphics[width=\textwidth]{../code/sorting/data/plots/descendente_D1.png}
+    \end{minipage}%
+    \begin{minipage}[t]{0.5\textwidth}
+        \includegraphics[width=\textwidth]{../code/sorting/data/plots/descendente_D7.png}
+     \end{minipage}%
+    \caption{Tiempos para arreglos aleatorios.}
+    \label{fig:scatterplot_8}
+\end{figure}
+
+El análisis se puede hacer mediante los distintos tipos de algoritmos de ordenamiento:
+\begin{itemize}
+    \item \textbf{InsertionSort}:
+        \begin{itemize}
+            \item Es el que presenta mayor timepo de ejecución excepto en el caso ascendente.
+            \item Demuestra su complejidad de $O(n^{2})$ lo hace ineficiente para arreglos grandes.
+        \end{itemize}
+        \item \textbf{MergeSort}:
+        \begin{itemize}
+            \item Alto rendimiento y estable con una complejidad de $O(n\,\log_{2}(n))$.
+            \item Poco afectado por el orden inicial de los datos, teniendo dificiltad prinipalmente en arrelos descendentes.
+            \item Algoritmo siempre realiza el mismo procedimiento de dividir en sub arreglos y luego fusionarlos.
+        \end{itemize}
+        \item \textbf{PandaSort}:
+        \begin{itemize}
+            \item Resulta ser un buen algoritmo para los arreglos ascendentes y aleatorios.
+            \item Para arreglos de manera descendente su rendimiento disminuye considerablemente, en especial si tiene muchos digitos.
+        \end{itemize}
+        \item \textbf{QuickSort}:
+        \begin{itemize}
+            \item Muy excelente en arreglos aleatorios y ascendentes, dificltandose levemente en los arreglos descendentes.
+            \item Rendimiento disminuye significativamente con una mala seleccion del pivote.
+        \end{itemize}
+    \item \textbf{Sort}:
+        \begin{itemize}
+            \item El más eficiente, pues tiene una implementación muy optimizada de la propia libreria de C++.
+            \item Similar a MergeSort, pero con mejoras adiccionales.
+        \end{itemize}
+\end{itemize}
+
+Haciendo una comparación, los resultados experimentales confirman las complejidades teóricas de los algoritmos de ordenamiento, 
+siendo las mas estables (en tiempo de ejecución) Sort y MergeSort. Mientras que la peor opcion es InsertionSort,
+especialmente para arreglos grandes. \cite{chauhan2020different}

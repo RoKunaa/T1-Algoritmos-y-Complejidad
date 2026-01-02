@@ -1,0 +1,19 @@
+Los experimentos fueron realizados en un equipo con las siguientes características de 
+hardware: procesador Intel Core I5-10600K (10ª generación), 4.10 GHz, 16 GB de memoria RAM, y sistema
+de almacenamiento SSD NVMe. El entorno software incluía Windows 11 como sistema operativo 
+principal y Ubuntu LTS. Se utilizaron Python 3.10.12 para la ejecución de los 
+algoritmos de ordenación y el compilador de C++ g++ (Ubuntu 11.4.0-1ubuntu1~22.04.2) 11.4.0
+para los algoritmos. \\
+
+Se realizaron una serie de pruebas para evaluar el desempeño de los siguientes 
+algoritmos de ordenamiento y multiplicación de matrices:
+
+\begin{itemize}
+    \item \textbf{InsertionSort}: Este algoritmo implementa Insertion Sort, que recorre el arreglo e inserta cada elemento en su posición correcta respecto a los ya ordenados. Su complejidad promedio es de $O(n^{2})$.
+    \item \textbf{MergeSort}: Algoritmo estable y basado en "Dividir y Conquistar", este divide el arreglo en mitades, las ordena y luego las fusiona. Su complejidad promedio es de $O(n\,\log_{2}(n))$.
+    \item \textbf{PandaSort}: Este es un algoritmo de ordenamiento por bloques con mezcla final, donde posee una complejidad promedio de $O(n^{1.5})$.
+    \item \textbf{QuickSort}: Algoritmo eficiente de tipo "Dividir y Conquistar", que selecciona un pivote para particionar el arreglo. Su complejidad promedio es $O(n\,\log_{2}(n))$.
+    \item \textbf{Sort (librería estándar de C++)}: Algoritmo altamente optimizado utilizado en la STL, que típicamente combina QuickSort, HeapSort y InsertionSort (según el tamaño del problema).
+    \item \textbf{Multiplicación de Naive}: Método tradicional de multiplicación de matrices basado en tres bucles anidados, con complejidad temporal $O(n^{3})$.
+    \item \textbf{Multiplicación de Strassen}: Algoritmo más avanzado que reduce la cantidad de multiplicaciones necesarias utilizando una técnica recursiva, con una complejidad de $O(n^{\log_{2}(7)}) \approx O(n^{2.807})$.
+\end{itemize}
